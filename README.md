@@ -13,6 +13,21 @@ Find out more about Sendbird Calls for Android on [Calls for Android doc](https:
 
 <br />
 
+## Sample apps
+
+This repository has two sample apps.
+
+| Location | UI | Language |
+|---|---|---|
+| [`groupcall-compose`](groupcall-compose) | Jetpack Compose | Kotlin |
+| The root of this repository | Android Views | Kotlin |
+
+### Jetpack Compose sample
+
+[`groupcall-compose`](groupcall-compose) is built with Jetpack Compose and has the same screens as the sample at the root of this repository. It is a standalone Gradle project, so open the `groupcall-compose` folder in Android Studio. It requires Android Studio 2025.3 or higher, JDK 17 or higher, and Android 7.0 (API level 24) or higher. You don't need to change the source code to specify the application ID: enter it on the sign-in screen together with a user ID. The calls to the SDK are gathered in its `calls/` package and marked with `// [Calls]`. See [groupcall-compose/README.md](groupcall-compose/README.md) for details.
+
+<br />
+
 ## Before getting started
 
 This section shows you the prerequisites you need for testing Sendbird Calls for Android sample app.
@@ -49,6 +64,8 @@ If you would like to try the sample app specifically fit to your usage, you can 
 ### Specify the Application ID
 
 To run the sample Android app on the Sendbird application specified earlier, your Sendbird application ID must be specified. On the sample client app’s source code, replace `SAMPLE_APP_ID` with `APP_ID` which you can find on your Sendbird application information. 
+
+This step is for the sample at the root of this repository. In `groupcall-compose`, enter the application ID on the sign-in screen instead.
 
 ```kotlin
 // Constants.kt

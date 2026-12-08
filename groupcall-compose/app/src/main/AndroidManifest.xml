@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        [Calls] The Calls SDK declares CAMERA, RECORD_AUDIO, BLUETOOTH_CONNECT, INTERNET and
+        the other permissions it needs in its own manifest. They are merged into this app automatically.
+        CAMERA and RECORD_AUDIO are listed here because the foreground service types below require them.
+    -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- RoomService keeps the group call running while the app is in the background. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <!-- Shows the ongoing group call notification (Android 13 or higher asks the user). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".BaseApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SendbirdGroupCall">
+        <!--
+            Compose redraws the UI for rotation and window size changes, so the activity is not recreated.
+            This also keeps the participants' video views attached while the screen rotates.
+            singleTop: tapping the ongoing call notification returns to the running activity.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".service.RoomService"
+            android:exported="false"
+            android:foregroundServiceType="microphone|camera" />
+    </application>
+
+</manifest>

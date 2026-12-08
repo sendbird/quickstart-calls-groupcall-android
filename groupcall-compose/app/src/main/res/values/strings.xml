@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GroupCall Compose</string>
+
+    <!-- The texts below are the same as in the root sample. -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="no_nickname">—</string>
+    <string name="user_id_template">User ID: %1$s</string>
+    <string name="version_template">"Quickstart %1$s   SDK %2$s"</string>
+
+    <!-- Sign in -->
+    <string name="sign_in_title">SendBird Calls</string>
+    <string name="sign_in_hint_application_id">Application ID</string>
+    <string name="sign_in_hint_user_id">User ID</string>
+    <string name="sign_in_hint_access_token">Access token (optional)</string>
+    <string name="sign_in_button">Sign in</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_create_room_title">Create a room</string>
+    <string name="dashboard_create_room_description">Start a group call in a room and share the room ID with others.</string>
+    <string name="dashboard_create_room_button">Create</string>
+    <string name="dashboard_enter_with_room_id_title">Enter with room ID</string>
+    <string name="dashboard_enter_with_room_id_description">Enter an existing room to participate in a group call.</string>
+    <string name="dashboard_hint_room_id">Room ID</string>
+    <string name="dashboard_button_enter">Enter</string>
+    <string name="dashboard_can_not_create_room">Can\'t create room</string>
+    <string name="dashboard_can_not_enter_room">Can\'t enter room</string>
+    <string name="dashboard_incorrect_room_id">Incorrect room ID</string>
+    <string name="dashboard_can_not_enter_room_max_participants_count_exceeded">This room is full. Try again later</string>
+    <string name="dashboard_incorrect_room_id_body">Check your room ID and try again.</string>
+    <string name="dashboard_invalid_room_params">The type of the room you’re trying to create isn’t specified</string>
+    <string name="dashboard_rooms">Rooms</string>
+    <string name="permissions_denied">Permission denied.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_application_information">Application information</string>
+    <string name="settings_sign_out">Sign out</string>
+
+    <!-- Application information -->
+    <string name="app_info_name">Name</string>
+    <string name="app_info_id">ID</string>
+    <string name="app_info_app_name">Sendbird GroupCall</string>
+
+    <!-- Preview -->
+    <string name="preview_title">Enter room</string>
+    <string name="preview_mute_my_audio">Mute my audio</string>
+    <string name="preview_turn_off_my_video">Turn off my video</string>
+    <string name="preview_enter">Enter</string>
+
+    <!-- Group call -->
+    <string name="group_call_participants">Participants</string>
+    <string name="group_call_created_room_title">Room created!</string>
+    <string name="group_call_created_room_message">Share the room ID for others to enter this room for group calls.</string>
+    <string name="group_call_room_id">Room ID</string>
+    <string name="group_call_copied">Copied</string>
+    <string name="group_call_select_audio_device_dialog_title">Audio device</string>
+    <string name="group_call_room_deleted">The room was deleted.</string>
+
+    <!-- Participants -->
+    <string name="participant_list_title">Participants (%1$s)</string>
+    <string name="participant_list_share_room_id">Share room ID</string>
+
+    <!-- Room information -->
+    <string name="room_info_title">Room information</string>
+    <string name="room_info_room_id_title">Room ID</string>
+    <string name="room_info_created_by_title">Created by</string>
+
+    <!-- Read by screen readers -->
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="mute">Mute</string>
+    <string name="turn_off_video">Turn off video</string>
+    <string name="exit">Exit</string>
+    <string name="switch_camera">Switch camera</string>
+    <string name="copy">Copy</string>
+
+    <!-- Audio devices -->
+    <string name="audio_device_earpiece">Phone</string>
+    <string name="audio_device_speakerphone">Speaker</string>
+    <string name="audio_device_wired_headset">Headphones</string>
+    <string name="audio_device_bluetooth">Bluetooth</string>
+
+    <!-- Notification -->
+    <!-- The app name of the root sample: the title and the channel of the group call notification -->
+    <string name="groupcall_app_name">Sendbird GroupCall</string>
+    <string name="room_service_notification_text">In a group call</string>
+</resources>
