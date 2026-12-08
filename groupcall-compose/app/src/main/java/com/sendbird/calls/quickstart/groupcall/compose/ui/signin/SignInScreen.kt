@@ -48,7 +48,7 @@ fun SignInScreen(
     LaunchedEffect(uiState.isSignedIn) {
         if (uiState.isSignedIn) onSignedIn()
     }
-    // Errors are shown as a toast, as in groupcall-kotlin.
+    // Errors are shown as a toast, as in the root sample.
     LaunchedEffect(uiState.errorMessage) {
         uiState.errorMessage?.let {
             Toast.makeText(context, it, Toast.LENGTH_SHORT).show()

@@ -3,7 +3,7 @@
 This sample shows how to build group calls (rooms) with the
 [Sendbird Calls SDK for Android](https://sendbird.com/docs/calls/v1/android/getting-started/about-calls-sdk)
 in an app built with Jetpack Compose.
-Its screens look the same as the `groupcall-kotlin` sample, which is built with Android Views.
+Its screens look the same as the sample at the root of this repository, which is built with Android Views.
 
 ## Features
 

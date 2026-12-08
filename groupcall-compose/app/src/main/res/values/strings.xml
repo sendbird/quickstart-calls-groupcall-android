@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">GroupCall Compose</string>
 
-    <!-- The texts below are the same as in the groupcall-kotlin sample. -->
+    <!-- The texts below are the same as in the root sample. -->
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="no_nickname">—</string>
@@ -83,7 +83,7 @@
     <string name="audio_device_bluetooth">Bluetooth</string>
 
     <!-- Notification -->
-    <!-- The app name of the groupcall-kotlin sample: the title and the channel of the group call notification -->
+    <!-- The app name of the root sample: the title and the channel of the group call notification -->
     <string name="groupcall_app_name">Sendbird GroupCall</string>
     <string name="room_service_notification_text">In a group call</string>
 </resources>

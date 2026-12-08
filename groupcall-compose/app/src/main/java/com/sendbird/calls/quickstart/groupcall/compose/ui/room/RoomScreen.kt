@@ -48,7 +48,7 @@ fun RoomScreen(
         if (isGone) onExited()
     }
 
-    // The back button is ignored so that the group call is not left by accident, as in groupcall-kotlin.
+    // The back button is ignored so that the group call is not left by accident, as in the root sample.
     BackHandler {}
 
     // Keep the screen on during the group call.

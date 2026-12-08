@@ -15,7 +15,7 @@ data class SettingsUiState(
     val nickname: String? = null,
     val profileUrl: String? = null,
     val appId: String = "",
-    /** The application information is shown inside the Settings tab, as in groupcall-kotlin. */
+    /** The application information is shown inside the Settings tab, as in the root sample. */
     val isAppInfoShown: Boolean = false,
     val isSigningOut: Boolean = false,
     val isSignedOut: Boolean = false,

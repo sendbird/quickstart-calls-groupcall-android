@@ -34,11 +34,11 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.sendbird.calls.quickstart.groupcall.compose.R
 
-// The platform AlertDialog of groupcall-kotlin: black text at 87% and purple buttons.
+// The platform AlertDialog of the root sample: black text at 87% and purple buttons.
 private val DialogText = Color(0xDE000000)
 private val DialogButton = Color(0xFF6200EE)
 
-/** A dialog with a title, a message and an OK button, like `AlertDialog.Builder` in groupcall-kotlin. */
+/** A dialog with a title, a message and an OK button, like `AlertDialog.Builder` in the root sample. */
 @Composable
 fun SampleAlertDialog(title: String, message: String, onDismiss: () -> Unit) {
     SampleDialog(onDismiss) {

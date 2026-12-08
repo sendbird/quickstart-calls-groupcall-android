@@ -14,7 +14,7 @@ fun AudioDevice.toStringRes(): Int = when (this) {
 }
 
 /**
- * The icon of the audio device button in the room header. The images are the same as in groupcall-kotlin,
+ * The icon of the audio device button in the room header. The images are the same as in the root sample,
  * which has no earpiece image and shows the Bluetooth one for the earpiece too.
  */
 @DrawableRes

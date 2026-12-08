@@ -64,7 +64,7 @@ fun rememberWithCallPermissions(): (action: () -> Unit) -> Unit {
     }
 }
 
-/** Asks once for the group call permissions when the main screen opens, as groupcall-kotlin does. */
+/** Asks once for the group call permissions when the main screen opens, as the root sample does. */
 @Composable
 fun RequestPermissionsOnce() {
     var asked by rememberSaveable { mutableStateOf(false) }

@@ -53,7 +53,7 @@ import com.sendbird.calls.quickstart.groupcall.compose.ui.theme.OnLight03
 import com.sendbird.calls.quickstart.groupcall.compose.ui.theme.OnLight04
 import com.sendbird.calls.quickstart.groupcall.compose.ui.theme.Purple
 
-/** The gray text field with rounded corners of groupcall-kotlin (a filled `TextInputLayout`). */
+/** The gray text field with rounded corners of the root sample (a filled `TextInputLayout`). */
 @Composable
 fun SampleTextField(
     value: String,
@@ -88,7 +88,7 @@ fun SampleTextField(
     )
 }
 
-/** The purple button of groupcall-kotlin (a `MaterialButton`), e.g. "Sign in" and "Create". */
+/** The purple button of the root sample (a `MaterialButton`), e.g. "Sign in" and "Create". */
 @Composable
 fun PurpleButton(
     text: String,
@@ -181,7 +181,7 @@ fun SubScreenHeader(
     }
 }
 
-/** A 1dp line in the divider color of groupcall-kotlin. */
+/** A 1dp line in the divider color of the root sample. */
 @Composable
 fun HorizontalLine(modifier: Modifier = Modifier) {
     Box(

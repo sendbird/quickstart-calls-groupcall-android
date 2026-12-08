@@ -103,7 +103,7 @@ fun PreviewScreen(
     }
 }
 
-/** A check box with a label, like the `CheckBox` of groupcall-kotlin. */
+/** A check box with a label, like the `CheckBox` of the root sample. */
 @Composable
 private fun PreviewCheckbox(text: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     Row(

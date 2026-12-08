@@ -11,7 +11,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.sp
 
-// The colors of the groupcall-kotlin sample (res/values/colors.xml and its layouts).
+// The colors of the root sample (res/values/colors.xml and its layouts).
 val Purple = Color(0xFF742DDD)
 val Background200 = Color(0xFFF0F0F0)
 val Background300 = Color(0xFFA8A8A8)
@@ -34,7 +34,7 @@ private val LightColors = lightColorScheme(
 
 /**
  * Text that is laid out like a `TextView`: 14sp with no extra letter spacing or line height,
- * with the font padding and the same line breaking, so that texts take the same space as in groupcall-kotlin.
+ * with the font padding and the same line breaking, so that texts take the same space as in the root sample.
  */
 private val ViewTextStyle = TextStyle(
     fontSize = 14.sp,
@@ -42,7 +42,7 @@ private val ViewTextStyle = TextStyle(
     lineBreak = LineBreak.Paragraph,
 )
 
-/** The sample has a light UI only, like the groupcall-kotlin sample. */
+/** The sample has a light UI only, like the root sample. */
 @Composable
 fun SendbirdGroupCallTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = LightColors) {

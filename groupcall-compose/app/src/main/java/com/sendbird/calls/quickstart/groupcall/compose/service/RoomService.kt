@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 
 /**
  * A foreground service that keeps the group call in [RoomsManager.activeRoom] running while the app is in the
- * background, with an ongoing notification in the same layout as the groupcall-kotlin sample: "Sendbird GroupCall"
+ * background, with an ongoing notification in the same layout as the root sample: "Sendbird GroupCall"
  * as the title and "In a group call" as the text. Tapping it opens the room. It stops itself when the user leaves
  * the room.
  */
@@ -82,7 +82,7 @@ class RoomService : Service() {
         NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(getString(R.string.groupcall_app_name))
             .setContentText(getString(R.string.room_service_notification_text))
-            .setSmallIcon(R.mipmap.ic_launcher) // The same image as ic_sendbird of groupcall-kotlin
+            .setSmallIcon(R.mipmap.ic_launcher) // The same image as ic_sendbird of the root sample
             .setOngoing(true)
             .setCategory(NotificationCompat.CATEGORY_CALL)
             .setContentIntent(open)

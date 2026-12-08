@@ -9,7 +9,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        // The same application ID as the View-based group call sample (groupcall-kotlin).
+        // The same application ID as the View-based group call sample at the root of this repository.
         applicationId = "com.sendbird.calls.quickstart.groupcall"
         minSdk = 24 // [Calls]
         targetSdk = 35

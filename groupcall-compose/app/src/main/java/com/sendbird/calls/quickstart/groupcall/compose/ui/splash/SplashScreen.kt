@@ -24,7 +24,7 @@ import kotlinx.coroutines.delay
 private const val SPLASH_TIME_MS = 2_000L
 
 /**
- * Shows the logo for a moment, then the sign-in screen as groupcall-kotlin does.
+ * Shows the logo for a moment, then the sign-in screen as the root sample does.
  * If a user is still signed in (the app was reopened while a group call kept it running), goes to the main screen.
  */
 @Composable
@@ -52,7 +52,7 @@ private fun SplashContent() {
         Image(
             painter = painterResource(R.drawable.ic_logo_horizontal_purple_300),
             contentDescription = null,
-            // 100dp above the center line, as in groupcall-kotlin.
+            // 100dp above the center line, as in the root sample.
             modifier = Modifier
                 .padding(bottom = 100.dp)
                 .size(width = 180.dp, height = 40.dp),

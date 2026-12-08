@@ -33,7 +33,7 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun onRoomIdChange(value: String) = _uiState.update { it.copy(roomId = value.trim()) }
 
-    /** Creates a room and enters it with the microphone and camera on, as groupcall-kotlin does. */
+    /** Creates a room and enters it with the microphone and camera on, as the root sample does. */
     fun createAndEnterRoom() = load(R.string.dashboard_can_not_create_room, ::createRoomErrorMessage) {
         val room = RoomsManager.createRoom()
         RoomsManager.enter(room, isAudioEnabled = true, isVideoEnabled = true)

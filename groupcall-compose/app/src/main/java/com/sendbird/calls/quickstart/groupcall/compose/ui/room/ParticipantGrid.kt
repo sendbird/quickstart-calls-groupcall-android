@@ -43,7 +43,7 @@ import org.webrtc.RendererCommon
 private val Spacing = 4.dp
 
 /**
- * Lays out the participants as groupcall-kotlin does: two columns (one tile fills the width when alone),
+ * Lays out the participants as the root sample does: two columns (one tile fills the width when alone),
  * the last tile of an odd number centered, and every row equally tall. Each tile shows a 3:4 portrait area,
  * placed toward the center of the screen. A tile keeps its video view while it stays in the same row. A tile that
  * moves to another row, e.g. when a participant leaves, is created again with a new video view.

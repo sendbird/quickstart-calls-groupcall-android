@@ -43,7 +43,7 @@ class MainActivity : ComponentActivity() {
 }
 
 /**
- * Draws the dark gray status bar and the black navigation bar of groupcall-kotlin
+ * Draws the dark gray status bar and the black navigation bar of the root sample
  * and lays out [content] between them, above the keyboard.
  */
 @Composable

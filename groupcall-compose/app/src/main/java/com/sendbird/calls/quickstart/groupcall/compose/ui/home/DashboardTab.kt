@@ -54,7 +54,7 @@ import com.sendbird.calls.quickstart.groupcall.compose.ui.theme.OnLight01
 import com.sendbird.calls.quickstart.groupcall.compose.ui.theme.OnLight02
 import com.sendbird.calls.quickstart.groupcall.compose.ui.theme.Purple
 
-/** Creates a room, or finds a room by its ID, like the dashboard of groupcall-kotlin. */
+/** Creates a room, or finds a room by its ID, like the dashboard of the root sample. */
 @Composable
 fun DashboardTab(
     enterError: String?,
