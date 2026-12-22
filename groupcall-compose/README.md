@@ -30,6 +30,7 @@ Its screens look the same as the sample at the root of this repository, which is
 5. On the other devices, type the room ID under **Enter with room ID**, tap **Enter**, check the camera, and tap
    **Enter**. The room ID can also be shared from **Participants** > **Share room ID** in the room.
 
+For security, signing in without a token is turned off by default in new Sendbird applications.
 To sign in without an access token, **Settings > Application > Security > Access token permission** on Sendbird Dashboard
 must be **Read & Write**. Use this setting for testing only, and set it to **Deny login** before you launch your app.
 See [User Authentication](https://sendbird.com/docs/security/documentation/app/user-authentication).
