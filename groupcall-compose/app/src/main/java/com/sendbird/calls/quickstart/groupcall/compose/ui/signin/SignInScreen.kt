@@ -102,7 +102,12 @@ private fun SignInContent(
             Spacer(Modifier.height(16.dp))
             SampleTextField(uiState.userId, onUserIdChange, stringResource(R.string.sign_in_hint_user_id))
             Spacer(Modifier.height(16.dp))
-            SampleTextField(uiState.accessToken, onAccessTokenChange, stringResource(R.string.sign_in_hint_access_token))
+            SampleTextField(
+                uiState.accessToken,
+                onAccessTokenChange,
+                stringResource(R.string.sign_in_hint_access_token),
+                isPassword = true,
+            )
             Spacer(Modifier.height(32.dp))
             PurpleButton(
                 text = stringResource(R.string.sign_in_button),

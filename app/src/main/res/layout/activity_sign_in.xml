@@ -135,6 +135,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:hint="@string/sign_in_hint_access_token"
+                    android:importantForAutofill="no"
+                    android:inputType="textPassword"
+                    android:saveEnabled="false"
                     android:textColorHint="@color/onlight_03"/>
 
             </com.google.android.material.textfield.TextInputLayout>

@@ -24,7 +24,6 @@ class SignInActivity : BaseActivity() {
         binding = DataBindingUtil.setContentView(this, R.layout.activity_sign_in)
         binding.editTextApplicationId.setText(SENDBIRD_APP_ID)
         binding.editTextUserId.setText(SharedPreferencesManager.userId)
-        binding.editTextAccessToken.setText(SharedPreferencesManager.accessToken)
         binding.textViewVersion.text = getVersion()
         binding.buttonSignIn.setOnClickListener(this::onSignInButtonClicked)
         binding.root.setOnClickListener { hideKeyboard() }

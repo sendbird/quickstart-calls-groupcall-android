@@ -33,18 +33,9 @@ object SharedPreferencesManager {
             field = value
         }
 
-    var accessToken: String? = null
-        get() = prefs.getString(PREF_KEY_ACCESS_TOKEN, null)
-        set(value) {
-            if (value.isNullOrEmpty()) {
-                return
-            }
-
-            prefs.edit().putString(PREF_KEY_ACCESS_TOKEN, value).apply()
-            field = value
-        }
-
     fun init(context: Context) {
         prefs = context.getSharedPreferences(SHARED_PREFERENCES_FILE_NAME, 0)
+        // Remove the access token that an earlier version of this sample saved.
+        prefs.edit().remove(PREF_KEY_ACCESS_TOKEN).apply()
     }
 }

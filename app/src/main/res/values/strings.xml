@@ -10,7 +10,7 @@
     <string name="sign_in_title">SendBird Calls</string>
     <string name="sign_in_hint_application_id">Application ID</string>
     <string name="sign_in_hint_user_id">User ID</string>
-    <string name="sign_in_hint_access_token">Access token (optional)</string>
+    <string name="sign_in_hint_access_token">Access token</string>
     <string name="sign_in_button">Sign in</string>
 
     <!-- DashboardFragment -->
