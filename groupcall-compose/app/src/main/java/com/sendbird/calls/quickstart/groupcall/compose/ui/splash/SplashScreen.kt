@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.sendbird.calls.SendBirdException
 import com.sendbird.calls.quickstart.groupcall.compose.R
 import com.sendbird.calls.quickstart.groupcall.compose.calls.RoomsManager
 import com.sendbird.calls.quickstart.groupcall.compose.data.PrefStore
@@ -59,7 +60,12 @@ private suspend fun signInWithSavedUser(context: Context): Boolean {
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        Toast.makeText(context, e.message, Toast.LENGTH_SHORT).show()
+        if (e is SendBirdException && e.code in refusedCredentials) {
+            PrefStore.clearUser()
+            Toast.makeText(context, "Sign in again with a valid user ID and access token.", Toast.LENGTH_LONG).show()
+        } else {
+            Toast.makeText(context, e.message, Toast.LENGTH_SHORT).show()
+        }
         false
     }
 }
@@ -88,3 +94,7 @@ private fun SplashContent() {
 private fun SplashPreview() {
     SplashContent()
 }
+
+// Expired token, deactivated or missing user, invalid token, or revoked session.
+// Keep the saved token on transient network errors.
+private val refusedCredentials = setOf(400109, 400300, 400301, 400302, 400310)

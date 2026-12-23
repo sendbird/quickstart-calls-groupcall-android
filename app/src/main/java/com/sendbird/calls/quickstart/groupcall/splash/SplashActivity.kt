@@ -46,7 +46,12 @@ class SplashActivity : BaseActivity() {
         SendBirdCall.authenticate(params, object : AuthenticateHandler {
             override fun onResult(user: User?, e: SendBirdException?) {
                 if (e != null) {
-                    Toast.makeText(applicationContext, e.message, Toast.LENGTH_SHORT).show()
+                    if (e.code in refusedCredentials) {
+                        SharedPreferencesManager.clearUser()
+                        Toast.makeText(applicationContext, "Sign in again with a valid user ID and access token.", Toast.LENGTH_LONG).show()
+                    } else {
+                        Toast.makeText(applicationContext, e.message, Toast.LENGTH_SHORT).show()
+                    }
                     open(SignInActivity::class.java)
                 } else {
                     open(MainActivity::class.java)
@@ -65,3 +70,7 @@ class SplashActivity : BaseActivity() {
         const val SPLASH_INTERVAL = 2000L
     }
 }
+
+// Expired token, deactivated or missing user, invalid token, or revoked session.
+// Keep the saved token on transient network errors.
+private val refusedCredentials = setOf(400109, 400300, 400301, 400302, 400310)

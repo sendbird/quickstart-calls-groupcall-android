@@ -58,9 +58,12 @@ class SignInActivity : BaseActivity() {
             return
         }
 
-        SendBirdCall.init(applicationContext, appId)
+        if (!SendBirdCall.init(applicationContext, appId)) {
+            Toast.makeText(this, "Check your App ID and try again.", Toast.LENGTH_SHORT).show()
+            return
+        }
         val userId = binding.editTextUserId.text.toString()
-        val accessToken = binding.editTextAccessToken.text.toString()
+        val accessToken = binding.editTextAccessToken.text.toString().trim().ifEmpty { null }
 
         viewModel.authenticate(userId, accessToken)
     }
