@@ -23,8 +23,6 @@ class AuthenticateViewModel : ViewModel() {
         }
 
         val authenticateParams = AuthenticateParams(userId)
-        // The access token is never saved on the device. In production, your app must get the token of the
-        // signed-in user from your own server, which issues it with the Platform API.
         if (accessToken != null) {
             authenticateParams.setAccessToken(accessToken)
         }
@@ -32,7 +30,9 @@ class AuthenticateViewModel : ViewModel() {
         SendBirdCall.authenticate(authenticateParams, object : AuthenticateHandler {
             override fun onResult(user: User?, e: SendBirdException?) {
                 val resource = if (e == null) {
+                    SharedPreferencesManager.appId = SendBirdCall.applicationId
                     SharedPreferencesManager.userId = userId
+                    SharedPreferencesManager.accessToken = accessToken
                     Resource.success(user)
                 } else {
                     Resource.error(e.message, e.code, null)

@@ -23,10 +23,11 @@ data class SignInUiState(
 
 class SignInViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(
-        // Fill in the fields with the last signed-in user. The access token is not saved, so it is entered again.
+        // Fill in the fields with the last signed-in user.
         SignInUiState(
             appId = PrefStore.appId.orEmpty(),
             userId = PrefStore.userId.orEmpty(),
+            accessToken = PrefStore.accessToken.orEmpty(),
         )
     )
     val uiState: StateFlow<SignInUiState> = _uiState.asStateFlow()
@@ -55,6 +56,7 @@ class SignInViewModel(application: Application) : AndroidViewModel(application) 
                 RoomsManager.authenticate(state.userId, accessToken)
                 PrefStore.appId = state.appId
                 PrefStore.userId = state.userId
+                PrefStore.accessToken = accessToken
                 _uiState.update { it.copy(isLoading = false, isSignedIn = true) }
             } catch (e: Exception) {
                 _uiState.update { it.copy(isLoading = false, errorMessage = e.message.orEmpty()) }
