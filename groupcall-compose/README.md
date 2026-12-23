@@ -7,7 +7,7 @@ Its screens look the same as the sample at the root of this repository, which is
 
 ## Features
 
-- Sign in with an application ID and user ID
+- Sign in with an application ID, user ID, and access token
 - Create a room for up to 6 participants with video and enter it, or enter a room with its ID
 - Check the camera and choose to enter with the microphone or camera off
 - Group call screen: participant grid, mute, camera on/off, camera switch, audio output, room information and
@@ -18,6 +18,7 @@ Its screens look the same as the sample at the root of this repository, which is
 
 - Android Studio 2025.3 or higher (Android Gradle Plugin 9.1 support)
 - JDK 17 or higher
+- Android SDK Platform 37 and the included Gradle 9.8.2 wrapper
 - Android 7.0 (API level 24) or higher
 - A Sendbird application with Calls enabled, and at least two users
 
