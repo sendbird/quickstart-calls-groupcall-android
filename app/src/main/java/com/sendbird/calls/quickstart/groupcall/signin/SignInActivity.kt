@@ -22,7 +22,7 @@ class SignInActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this, R.layout.activity_sign_in)
-        binding.editTextApplicationId.setText(SENDBIRD_APP_ID)
+        binding.editTextApplicationId.setText(SharedPreferencesManager.appId ?: SENDBIRD_APP_ID)
         binding.editTextUserId.setText(SharedPreferencesManager.userId)
         binding.editTextAccessToken.setText(SharedPreferencesManager.accessToken)
         binding.textViewVersion.text = getVersion()
@@ -58,9 +58,12 @@ class SignInActivity : BaseActivity() {
             return
         }
 
-        SendBirdCall.init(applicationContext, appId)
+        if (!SendBirdCall.init(applicationContext, appId)) {
+            Toast.makeText(this, "Check your App ID and try again.", Toast.LENGTH_SHORT).show()
+            return
+        }
         val userId = binding.editTextUserId.text.toString()
-        val accessToken = binding.editTextAccessToken.text.toString()
+        val accessToken = binding.editTextAccessToken.text.toString().trim().ifEmpty { null }
 
         viewModel.authenticate(userId, accessToken)
     }

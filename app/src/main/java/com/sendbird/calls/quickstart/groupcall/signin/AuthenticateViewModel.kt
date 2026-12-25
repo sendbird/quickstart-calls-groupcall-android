@@ -30,6 +30,7 @@ class AuthenticateViewModel : ViewModel() {
         SendBirdCall.authenticate(authenticateParams, object : AuthenticateHandler {
             override fun onResult(user: User?, e: SendBirdException?) {
                 val resource = if (e == null) {
+                    SharedPreferencesManager.appId = SendBirdCall.applicationId
                     SharedPreferencesManager.userId = userId
                     SharedPreferencesManager.accessToken = accessToken
                     Resource.success(user)

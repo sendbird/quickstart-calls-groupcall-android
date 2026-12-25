@@ -7,7 +7,7 @@ Its screens look the same as the sample at the root of this repository, which is
 
 ## Features
 
-- Sign in with an application ID and user ID
+- Sign in with an application ID, user ID, and access token
 - Create a room for up to 6 participants with video and enter it, or enter a room with its ID
 - Check the camera and choose to enter with the microphone or camera off
 - Group call screen: participant grid, mute, camera on/off, camera switch, audio output, room information and
@@ -18,6 +18,7 @@ Its screens look the same as the sample at the root of this repository, which is
 
 - Android Studio 2025.3 or higher (Android Gradle Plugin 9.1 support)
 - JDK 17 or higher
+- Android SDK Platform 37 and the included Gradle 9.8.2 wrapper
 - Android 7.0 (API level 24) or higher
 - A Sendbird application with Calls enabled, and at least two users
 
@@ -25,20 +26,14 @@ Its screens look the same as the sample at the root of this repository, which is
 
 1. Open this `groupcall-compose` folder in Android Studio.
 2. Run the `app` configuration on two or more devices.
-3. Sign in on each device with your application ID and a user ID (and an access token if your application requires one).
+3. Sign in on each device with your application ID, a user ID, and the access token of the user.
 4. On one device, tap **Create** under **Create a room**. The room ID is shown with a copy button.
 5. On the other devices, type the room ID under **Enter with room ID**, tap **Enter**, check the camera, and tap
    **Enter**. The room ID can also be shared from **Participants** > **Share room ID** in the room.
 
-**This setting is off by default. Turn it on only to run this sample without an access token.** If you enter an access token on the sign-in screen, you don't need to change it.
+**Keep sign-in without a token off.** This is the default (**Settings > Application > Security > Access token permission > Deny login**). The sample signs in with a user ID and an access token. Choose one method to create two users, `member-one` and `member-two`, in the same test application.
 
-| Setting | Default | For this sample |
-|---|---|---|
-| Sign in without a token | Off (**Deny login**) | On (**Read & Write**) |
-
-Use a test application only. Never turn this on in a production application.
-
-- **With the dashboard**: go to **Settings > Application > Security** of your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), set **Access token permission** to **Read & Write**, and save.
+- **With the dashboard**: open your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), go to **Users**, create both users, and issue a separate access token for each.
 - **With the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart)** 0.7.0 or later: sign in, and then find the ID of your organization and of your test application. The email address of your Sendbird account must be verified. The CLI requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
 
 ```bash
@@ -49,21 +44,25 @@ sendbird org list
 sendbird app list
 ```
 
-Replace `YOUR_ORG_ID` and `YOUR_APP_ID` in the next commands. Make sure that `YOUR_APP_ID` is the ID of a test application, not a production application:
+Replace `YOUR_ORG_ID` and `YOUR_APP_ID` with the IDs of your organization and test application. Run one command per missing user. Each `--secret-output` path must point to a new file. Copy the `access_token` from each private file to the matching device and delete the files after testing.
 
 ```bash
-# Allow sign-in without a token (0: allow, 1: read only, 2: deny, the default)
-sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 0 --yes
+sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id member-one --nickname member-one --issue-access-token true --secret-output ~/sendbird-member-one.json --yes
+sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id member-two --nickname member-two --issue-access-token true --secret-output ~/sendbird-member-two.json --yes
 ```
 
-When you finish testing, turn it off again on the same dashboard page or with the CLI:
+Sign in as `member-one` on one device and `member-two` on another using each user’s own token. The sample saves the token on the device and signs in automatically after the app restarts. Signing out deletes it.
 
-```bash
-sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 2 --yes
-```
+The sample stores the access token in app-private preferences for convenience. **In production, obtain user tokens from your server**, which issues them through the Platform API. Follow your app’s secure storage policy and renew expired tokens through your server. Never embed a Platform API token in the app.
 
-Before you launch your app, set **Access token permission** to **Deny login** and
-[authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
+Before you launch your app, make sure that **Access token permission** is **Deny login**, and [authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
+
+### Troubleshooting
+
+- **Sign-in fails.** Check that the user belongs to the application you selected. Copy only the value of `access_token` from that user’s file, without the quotes. If the token was revoked, enter a new one.
+- **The CLI cannot save the token.** Choose a new file path for `--secret-output` in a private directory outside the repository. If the user already exists, use the saved token or issue a new one in the dashboard.
+- **Calls is unavailable.** Confirm that Calls is enabled for the same test application in the Sendbird Dashboard.
+- **Automatic sign-in fails.** Check your connection. The sample keeps the saved token on network errors and clears the saved user and token when the server rejects the credentials.
 
 ## Where the SDK is used
 
